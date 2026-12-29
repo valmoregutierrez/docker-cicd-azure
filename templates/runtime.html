@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Runtime{% endblock %}
+{% block content %}
+<h1>Runtime</h1>
+<p class="lead">Datos del proceso que está sirviendo esta página. Útil para comprobar el contenedor.</p>
+<table>
+  <tbody>
+    {% for clave, valor in info.items() %}
+    <tr><th>{{ clave }}</th><td>{{ valor }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

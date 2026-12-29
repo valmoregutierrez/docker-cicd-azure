@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+<h1>Panel</h1>
+<p class="lead">App Flask sin base de datos. Los listados viven en memoria y se regeneran al arrancar.</p>
+<section class="cards">
+  <article><span>Productos</span><strong>{{ resumen.productos }}</strong></article>
+  <article><span>Pedidos</span><strong>{{ resumen.pedidos }}</strong></article>
+  <article><span>Equipo</span><strong>{{ resumen.equipo }}</strong></article>
+  <article><span>Stock bajo</span><strong>{{ resumen.stock_bajo }}</strong></article>
+  <article><span>Ventas demo</span><strong>{{ "%.2f"|format(resumen.ventas) }}</strong></article>
+</section>
+<h2>Pedidos recientes</h2>
+<table>
+  <thead>
+    <tr><th>ID</th><th>Cliente</th><th>Producto</th><th>Total</th><th>Estado</th><th>Fecha</th></tr>
+  </thead>
+  <tbody>
+    {% for p in recientes %}
+    <tr>
+      <td>{{ p.id }}</td>
+      <td>{{ p.cliente }}</td>
+      <td>{{ p.producto }}</td>
+      <td>{{ "%.2f"|format(p.total) }}</td>
+      <td><span class="pill">{{ p.estado }}</span></td>
+      <td>{{ p.fecha }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

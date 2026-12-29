@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Equipo{% endblock %}
+{% block content %}
+<h1>Equipo</h1>
+<p class="lead">{{ filas|length }} de {{ total }} personas de demo.</p>
+<form class="filters" method="get">
+  <select name="area">
+    <option value="">Todas las áreas</option>
+    {% for a in areas %}
+    <option value="{{ a }}" {% if a == area %}selected{% endif %}>{{ a }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Filtrar</button>
+  <a href="{{ url_for('equipo') }}">Limpiar</a>
+</form>
+<table>
+  <thead>
+    <tr><th>ID</th><th>Nombre</th><th>Área</th><th>Rol</th><th>Ciudad</th><th>Estado</th></tr>
+  </thead>
+  <tbody>
+    {% for p in filas %}
+    <tr>
+      <td>{{ p.id }}</td>
+      <td>{{ p.nombre }}</td>
+      <td>{{ p.area }}</td>
+      <td>{{ p.rol }}</td>
+      <td>{{ p.ciudad }}</td>
+      <td>{{ "Activo" if p.activo else "Ausente" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

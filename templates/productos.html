@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Productos{% endblock %}
+{% block content %}
+<h1>Productos</h1>
+<p class="lead">{{ filas|length }} de {{ total }} registros de demo.</p>
+<form class="filters" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="Buscar SKU o nombre">
+  <select name="categoria">
+    <option value="">Todas las categorías</option>
+    {% for c in categorias %}
+    <option value="{{ c }}" {% if c == categoria %}selected{% endif %}>{{ c }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Filtrar</button>
+  <a href="{{ url_for('productos') }}">Limpiar</a>
+</form>
+<table>
+  <thead>
+    <tr><th>SKU</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Estado</th></tr>
+  </thead>
+  <tbody>
+    {% for p in filas %}
+    <tr>
+      <td>{{ p.sku }}</td>
+      <td>{{ p.nombre }}</td>
+      <td>{{ p.categoria }}</td>
+      <td>{{ "%.2f"|format(p.precio) }}</td>
+      <td>{{ p.stock }}</td>
+      <td>{{ "Activo" if p.activo else "Pausado" }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">Sin resultados.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
