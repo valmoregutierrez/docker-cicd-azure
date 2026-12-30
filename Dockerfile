@@ -33,6 +33,15 @@ COPY --chown=app:app app.py ./
 COPY --chown=app:app templates/ templates/
 COPY --chown=app:app static/ static/
 
+# pip vendors setuptools 70.3.0, which Trivy marks HIGH (CVE-2025-47273).
+# The app does not need pip at runtime.
+RUN rm -rf /opt/venv/lib/python3.14/site-packages/pip \
+           /opt/venv/lib/python3.14/site-packages/pip-*.dist-info \
+           /opt/venv/bin/pip* \
+           /usr/local/lib/python3.14/site-packages/pip \
+           /usr/local/lib/python3.14/site-packages/pip-*.dist-info \
+           /usr/local/bin/pip*
+
 USER app
 
 EXPOSE 5000
